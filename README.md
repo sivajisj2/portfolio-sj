@@ -4,7 +4,7 @@ Responsive portfolio for Rust backend, AI infrastructure, blockchain, and full-s
 
 ## Live site
 
-https://sivajisj2.github.io/react-portfolio-sj/
+https://sivajisj2.github.io/portfolio-sj/
 
 ## Run locally
 
