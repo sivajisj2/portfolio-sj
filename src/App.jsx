@@ -139,7 +139,7 @@ function ContactForm() {
     <form className="contact-form" action="https://formsubmit.co/sivajigsivajig703@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New portfolio enquiry for Sivaji" />
       <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_next" value="https://sivajisj2.github.io/react-portfolio-sj/thanks.html" />
+      <input type="hidden" name="_next" value={`${window.location.origin}${import.meta.env.BASE_URL}thanks.html`} />
       <label className="honeypot" aria-hidden="true">Leave this blank<input name="_honey" tabIndex="-1" autoComplete="off" /></label>
       <div className="form-row">
         <label>Your name<input name="name" placeholder="How should I address you?" autoComplete="name" required maxLength="100" /></label>
