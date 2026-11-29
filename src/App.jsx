@@ -11,7 +11,16 @@ const profile = {
 
 const projects = [
   {
-    id: 'inferenceforge', number: '01', name: 'InferenceForge', category: 'AI Infrastructure',
+    id: 'grouptrip', number: '01', name: 'GroupTrip Planner Pro', category: 'AI Agent Skills',
+    summary: 'A tool-agnostic group travel planning skill that turns traveler preferences into explainable destination rankings, budget breakdowns, and editable evidence-labeled itineraries.',
+    stack: ['Agent Skills', 'Python', 'JSON', 'Group Planning', 'Validation'],
+    proof: 'Host-agent research tools · no embedded API credentials',
+    href: 'https://github.com/sivajisj2/agentic-trip-planner',
+    marketplace: 'https://www.agensi.io/skills/grouptrip-planner-pro',
+    visual: 'agent',
+  },
+  {
+    id: 'inferenceforge', number: '02', name: 'InferenceForge', category: 'AI Infrastructure',
     summary: 'A Rust inference gateway that routes streamed chat across workers with bounded admission, failover, and an operator console.',
     stack: ['Rust', 'Axum', 'Tokio', 'SSE', 'Prometheus', 'Docker'],
     proof: '60 requests · 19.65 completions/s',
@@ -19,7 +28,7 @@ const projects = [
     visual: 'inference',
   },
   {
-    id: 'nexusstream', number: '02', name: 'NexusStream', category: 'Rust Systems',
+    id: 'nexusstream', number: '03', name: 'NexusStream', category: 'Rust Systems',
     summary: 'Durable event ingestion with transactional batches, UUID deduplication, restart-safe workers, replay, and an operator dashboard.',
     stack: ['Rust', 'Axum', 'SQLx', 'PostgreSQL', 'OpenAPI', 'Prometheus'],
     proof: 'Three-crate workspace · at-least-once delivery',
@@ -27,7 +36,7 @@ const projects = [
     visual: 'stream',
   },
   {
-    id: 'flashroute', number: '03', name: 'FlashRoute', category: 'Blockchain',
+    id: 'flashroute', number: '04', name: 'FlashRoute', category: 'Blockchain',
     summary: 'A local-chain DeFi execution sandbox for quote review, flash-loan simulation, guarded execution, and receipt tracking.',
     stack: ['Solidity', 'Foundry', 'Rust', 'Axum', 'React', 'PostgreSQL'],
     proof: 'Local EVM · simulation before execution',
@@ -35,7 +44,7 @@ const projects = [
     visual: 'flash',
   },
   {
-    id: 'routerpulse', number: '04', name: 'RouterPulse', category: 'Solana',
+    id: 'routerpulse', number: '05', name: 'RouterPulse', category: 'Solana',
     summary: 'A Solana cross-cluster messaging prototype with Anchor PDAs, domain-separated message IDs, expiry checks, and replay protection.',
     stack: ['Rust', 'Anchor', 'Solana', 'PostgreSQL', 'React'],
     proof: 'Two local validators · permissioned relayer model',
@@ -43,7 +52,7 @@ const projects = [
     visual: 'router',
   },
   {
-    id: 'payments', number: '05', name: 'Invoice & Payment Service', category: 'Rust Systems',
+    id: 'payments', number: '06', name: 'Invoice & Payment Service', category: 'Rust Systems',
     summary: 'A payment API built around idempotency, row locking, safe state transitions, reconciliation, and signed webhook retries.',
     stack: ['Rust', 'Axum', 'PostgreSQL', 'Docker', 'HMAC', 'OpenAPI'],
     proof: 'Concurrent payment paths · retry-safe webhooks',
@@ -51,7 +60,7 @@ const projects = [
     visual: 'payments',
   },
   {
-    id: 'tripsync', number: '06', name: 'TripSync AI', category: 'Full Stack',
+    id: 'tripsync', number: '07', name: 'TripSync AI', category: 'Full Stack',
     summary: 'A collaborative trip planner with Rust-backed live voting, authenticated sharing, place discovery, and saved itinerary drafts.',
     stack: ['Rust', 'Next.js', 'WebSockets', 'SQLite', 'SerpApi'],
     proof: 'Live collaboration · persistent shared plans',
@@ -65,6 +74,7 @@ const skillGroups = [
   { title: 'Blockchain', items: ['Solana', 'Anchor', 'EVM', 'Solidity', 'Foundry', 'PDAs', 'CPI', 'On-chain events'] },
   { title: 'AI infrastructure', items: ['Inference routing', 'SSE streaming', 'Admission control', 'Failover', 'Prometheus', 'Grafana'] },
   { title: 'Product engineering', items: ['TypeScript', 'React', 'Next.js', 'Docker', 'Kubernetes', 'CI/CD', 'OpenTelemetry'] },
+  { title: 'Agentic planning', items: ['Agent skill design', 'Tool-augmented research', 'Preference & constraint modeling', 'Explainable destination ranking', 'Budget validation', 'Itinerary validation', 'Evidence-labeled planning'] },
 ]
 
 const experience = [
@@ -102,7 +112,7 @@ function Icon({ name, size = 18 }) {
 }
 
 function ProjectVisual({ type }) {
-  const nodes = type === 'inference' ? ['REQUEST', 'GATEWAY', 'WORKER'] : type === 'stream' ? ['INGEST', 'QUEUE', 'STORE'] : type === 'flash' ? ['QUOTE', 'SIMULATE', 'EXECUTE'] : type === 'router' ? ['SOURCE', 'MESSAGE', 'RECEIPT'] : type === 'payments' ? ['REQUEST', 'LEDGER', 'WEBHOOK'] : ['DISCOVER', 'VOTE', 'ITINERARY']
+  const nodes = type === 'inference' ? ['REQUEST', 'GATEWAY', 'WORKER'] : type === 'stream' ? ['INGEST', 'QUEUE', 'STORE'] : type === 'flash' ? ['QUOTE', 'SIMULATE', 'EXECUTE'] : type === 'router' ? ['SOURCE', 'MESSAGE', 'RECEIPT'] : type === 'payments' ? ['REQUEST', 'LEDGER', 'WEBHOOK'] : type === 'agent' ? ['PREFERENCES', 'RESEARCH', 'ITINERARY'] : ['DISCOVER', 'VOTE', 'ITINERARY']
   return (
     <div className={`project-visual project-visual--${type}`} aria-hidden="true">
       <div className="visual-top"><span>FIELD NOTES / {type.toUpperCase()}</span><span className="visual-live"><i /> SYSTEM MAP</span></div>
@@ -128,6 +138,7 @@ function ProjectCard({ project }) {
         <h3><a href={project.href} target="_blank" rel="noreferrer">{project.name}</a></h3>
         <p>{project.summary}</p>
         <div className="project-proof"><span className="proof-mark">+</span>{project.proof}</div>
+        {project.marketplace && <a className="text-link project-marketplace-link" href={project.marketplace} target="_blank" rel="noreferrer">View skill listing <Icon name="arrow" size={13} /></a>}
         <div className="tag-list">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
       </div>
     </article>
@@ -159,7 +170,7 @@ function ContactForm() {
 function App() {
   const [activeFilter, setActiveFilter] = useState('All work')
   const [menuOpen, setMenuOpen] = useState(false)
-  const filters = ['All work', 'Rust Systems', 'AI Infrastructure', 'Blockchain', 'Solana', 'Full Stack']
+  const filters = ['All work', 'Rust Systems', 'AI Infrastructure', 'AI Agent Skills', 'Blockchain', 'Solana', 'Full Stack']
   const visibleProjects = useMemo(() => activeFilter === 'All work' ? projects : projects.filter((project) => project.category === activeFilter), [activeFilter])
 
   return (
@@ -201,6 +212,14 @@ function App() {
           <div className="filter-row" aria-label="Filter projects">{filters.map((filter) => <button type="button" key={filter} className={activeFilter === filter ? 'filter-chip filter-chip--active' : 'filter-chip'} onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter}>{filter}</button>)}</div>
           <div className="project-grid">{visibleProjects.map((project) => <ProjectCard project={project} key={project.id} />)}</div>
           <a className="all-projects-link" href={profile.github} target="_blank" rel="noreferrer">Browse all repositories <Icon name="arrow" /></a>
+        </section>
+
+        <section className="experience-section section-wrap" id="open-source">
+          <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line" /> OPEN SOURCE / RECENT</p><h2>Improving work <em>in the open.</em></h2></div><p className="section-intro">Recent upstream work across Rust inference infrastructure and cross-chain developer tooling.</p></div>
+          <div className="timeline">
+            <article className="timeline-item"><div className="timeline-marker"><span>01</span><i /></div><div className="timeline-main"><div className="timeline-title"><div><h3><a href="https://github.com/vllm-project/router/pull/581" target="_blank" rel="noreferrer">vLLM Router: authenticate trusted worker health checks</a></h3><p>vllm-project/router <span>/</span> Merged</p></div><time>MERGED</time></div><ul><li>Propagated credentials to trusted prefill/decode worker health checks while keeping arbitrary gateway registrations credential-free.</li></ul></div></article>
+            <article className="timeline-item"><div className="timeline-marker"><span>02</span><i /></div><div className="timeline-main"><div className="timeline-title"><div><h3><a href="https://github.com/hyperlane-xyz/hyperlane-monorepo/pull/10103" target="_blank" rel="noreferrer">Hyperlane: remove stale provider SDK exports</a></h3><p>hyperlane-xyz/hyperlane-monorepo <span>/</span> Open</p></div><time>OPEN PR</time></div><ul><li>Removed export paths that pointed to missing modules and added regression checks for every declared entry point.</li></ul></div></article>
+          </div>
         </section>
 
         <section className="about-section" id="about"><div className="section-wrap about-grid"><div className="about-lead"><p className="eyebrow"><span className="eyebrow-line" /> HOW I THINK</p><h2>Reliable by design.<br /><em>Useful by default.</em></h2><p>I move comfortably between service code, contracts, data models, and product UI. The goal is not complexity. It is software that behaves predictably when the network fails, a request is repeated, or a system needs to restart.</p><a className="text-link" href={profile.github} target="_blank" rel="noreferrer">Explore my engineering notes <Icon name="arrow" /></a></div><div className="skills-board"><div className="skills-board-top"><span>CAPABILITY MAP</span><span>04 DOMAINS</span></div>{skillGroups.map((group, index) => <div className="skill-row" key={group.title}><span className="skill-index">0{index + 1}</span><div><h3>{group.title}</h3><div className="tag-list">{group.items.map((item) => <span key={item}>{item}</span>)}</div></div></div>)}</div></div></section>
